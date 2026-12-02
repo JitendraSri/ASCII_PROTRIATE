@@ -1,4 +1,4 @@
-// KUNAL — ASCII | Portrait Configuration
+// JITENDRA — ASCII | Portrait Configuration
 // ---------------------------------------
 // Settings for your portrait. All positions are fractions of the photo:
 // x: 0 = left edge, 1 = right edge   y: 0 = top, 1 = bottom.

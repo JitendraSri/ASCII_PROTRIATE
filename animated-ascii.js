@@ -1,5 +1,5 @@
 /*
- * KUNAL — ASCII | Digital Portrait Experience
+ * JITENDRA — ASCII | Digital Portrait Experience
  * -------------------------------------------
  * Turns any photograph into animated ASCII characters on an HTML5 <canvas>:
  * a cinematic camera pull-back reveal, breathing, strand-by-strand swaying hair,
@@ -7,7 +7,7 @@
  * of light, film grain, cursor spotlight, and click ripples.
  *
  * Plain JavaScript, no frameworks, no build step, 100% local in-browser processing.
- * Personalized and extended by Kunal Sengar.
+ * Personalized and extended by Jitendra.
  * Based on Animated ASCII Portrait (MIT licensed).
  */
 (() => {
@@ -936,8 +936,6 @@
   }
 
   // ---------- UI References & State ----------
-  const loader = document.getElementById("loader");
-  const welcome = document.getElementById("welcome");
   const workspaceDock = document.getElementById("workspace-dock");
   const controlsPanel = document.getElementById("controls-panel");
   const aboutPanel = document.getElementById("about-panel");
@@ -964,10 +962,7 @@
   };
 
   function setMode(mode) {
-    const isWelcome = mode === "welcome";
-    if (welcome) welcome.hidden = !isWelcome;
-    if (workspaceDock) workspaceDock.hidden = isWelcome;
-    if (isWelcome) closePanels();
+    if (mode === "workspace" && workspaceDock) workspaceDock.hidden = false;
   }
 
   function openPanel(panel) {
@@ -1154,10 +1149,10 @@
     out.width = Math.round(stage.w * dpr); out.height = Math.round(stage.h * dpr);
     out.getContext("2d").drawImage(canvas, stage.x * dpr, stage.y * dpr, out.width, out.height, 0, 0, out.width, out.height);
     const a = document.createElement("a");
-    a.download = "kunal-ascii-portrait.png";
+    a.download = "jitendra-ascii-portrait.png";
     a.href = out.toDataURL("image/png");
     a.click();
-    if (!calib) showToast("Exported kunal-ascii-portrait.png", 2600);
+    if (!calib) showToast("Exported jitendra-ascii-portrait.png", 2600);
   }
 
   function toggleTheme() {
@@ -1232,10 +1227,6 @@
     build();
   });
 
-  document.getElementById("explore-btn")?.addEventListener("click", () => setMode("workspace"));
-  document.getElementById("nav-workspace")?.addEventListener("click", () => setMode("workspace"));
-  document.getElementById("brand-btn")?.addEventListener("click", () => setMode("welcome"));
-
   const toggleControlsPanel = () => {
     const opening = controlsPanel && controlsPanel.hidden;
     if (opening) setMode("workspace");
@@ -1264,7 +1255,7 @@
 
   document.getElementById("repo-link")?.addEventListener("click", (e) => {
     e.preventDefault();
-    showToast("GitHub repository placeholder: update the link in <b>index.html</b> once Kunal-ASCII is published.", 4500);
+    showToast("JITENDRA — ASCII is ready.", 2600);
   });
 
   toast?.addEventListener("click", (e) => {
@@ -1317,16 +1308,9 @@
     setMode("workspace");
     load(window.PORTRAIT_SRC, null, { kind: "embedded", label: "Embedded Portrait (my-portrait.js)" });
   } else {
-    setMode("welcome");
+    setMode("workspace");
     loadSamplePreview(false);
   }
-
-  const dismissLoader = () => {
-    if (!loader) return;
-    loader.classList.add("is-done");
-    loader.setAttribute("aria-hidden", "true");
-  };
-  setTimeout(dismissLoader, reduceMotion ? 20 : 420);
 
   requestAnimationFrame(frame);
 })();

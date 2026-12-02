@@ -441,14 +441,19 @@ body[data-theme="paper"] .btn-secondary:hover {
 
 /* ---------- Portrait Workspace Floating Dock ---------- */
 .workspace-dock {
-  max-width: calc(100vw - 20px);
+  position: fixed;
+  left: 12px;
+  top: 50%;
+  max-width: none;
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
 .dock-inner {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 4px;
   padding: 5px;
   border: 1px solid var(--border);
@@ -904,7 +909,7 @@ body[data-theme="paper"] .panel-action-btn:hover {
   }
 
   .workspace-dock {
-    width: calc(100vw - 16px);
+    left: 8px;
   }
 
   .dock-btn {
@@ -977,7 +982,7 @@ body[data-theme="paper"] .panel-action-btn:hover {
   }
 
   .workspace-dock {
-    width: calc(100vw - 12px);
+    left: 6px;
   }
 
   .dock-inner {
